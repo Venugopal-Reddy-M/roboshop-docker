@@ -21,7 +21,7 @@ services:
     - redis
 
   redis:
-    image: redis
+    image: redis:7.0
     container_name: redis
 
   cart:
@@ -31,6 +31,7 @@ services:
 
     depends_on:
     - redis
+    - catalogue
 
   frontend:
     build: ./frontend
@@ -42,6 +43,7 @@ services:
     depends_on:
     - catalogue
     - user
+    - cart
 
 networks:
  default:
