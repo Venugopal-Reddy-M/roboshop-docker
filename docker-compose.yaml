@@ -8,14 +8,13 @@ services:
     build: ./catalogue
     image: solohunting/catalogue:1.0.0
     container_name: catalogue
-
     depends_on:
     - mongodb
+
   user:
     build: ./user
     image: solohunting/user:1.0.0
     container_name: user
-
     depends_on:
     - mongodb
     - redis
@@ -28,7 +27,6 @@ services:
     build: ./cart
     image: solohunting/cart:1.0.0
     container_name: cart
-
     depends_on:
     - redis
     - catalogue
@@ -39,7 +37,6 @@ services:
     container_name: frontend
     ports:
     - "80:80"
-
     depends_on:
     - catalogue
     - user
