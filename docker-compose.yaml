@@ -8,8 +8,9 @@ services:
     build: ./catalogue
     image: solohunting/catalogue:1.0.0
     container_name: catalogue
+
     depends_on:
-      - mongodb
+    - mongodb
  
   frontend:
     build: ./frontend
@@ -17,6 +18,7 @@ services:
     container_name: frontend
     ports:
     - "80:80"
+    
     depends_on:
     - catalogue
 
