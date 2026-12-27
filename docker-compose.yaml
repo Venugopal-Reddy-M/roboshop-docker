@@ -19,9 +19,11 @@ services:
     depends_on:
     - mongodb
     - redis
+
   redis:
     image: redis
     container_name: redis
+
   cart:
     build: ./cart
     image: solohunting/cart:1.0.0
@@ -46,3 +48,4 @@ networks:
    driver: bridge
    name: roboshop
    external: false # its true, we can create manually
+
