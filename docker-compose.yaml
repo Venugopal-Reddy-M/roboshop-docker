@@ -1,0 +1,27 @@
+services:
+  mongodb:
+    build: ./mongodb
+    image: solohunting/mongodb:1.0.0
+    container_name: mongodb
+  
+  catalogue:
+    build: ./catalogue
+    image: solohunting/catalogue:1.0.0
+    container_name: catalogue
+    depends_on:
+      - mongodb
+ 
+  frontend:
+    build: ./frontend
+    image: solohunting/frontend:1.0.0
+    container_name: frontend
+    depends_on:
+      - catalogue
+      - user
+      - cart
+
+networks:
+ default:
+   driver: bridge
+   name: roboshop
+   external: false # its true, we can create manually
