@@ -11,16 +11,35 @@ services:
 
     depends_on:
     - mongodb
- 
+  user:
+    build: ./user
+    image: solohunting/user:1.0.0
+    container_name: user
+
+    depends_on:
+    - mongodb
+    - redis
+  redis:
+    image: redis
+    container_name: redis
+  cart:
+    build: ./cart
+    image: solohunting/cart:1.0.0
+    container_name: cart
+
+    depends_on:
+    - redis
+
   frontend:
     build: ./frontend
     image: solohunting/frontend:1.0.0
     container_name: frontend
     ports:
     - "80:80"
-    
+
     depends_on:
     - catalogue
+    - user
 
 networks:
  default:
