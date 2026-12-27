@@ -30,6 +30,11 @@ services:
     depends_on:
     - redis
     - catalogue
+    
+  mysql:
+    build: ./mysql
+    image: solohunting/mysql:1.0.0
+    container_name: mysql
 
   frontend:
     build: ./frontend
