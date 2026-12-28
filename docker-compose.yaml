@@ -43,6 +43,13 @@ services:
     depends_on:
     - mysql 
 
+  rabbitmq:
+    image: rabbitmq:3
+    container_name: roboshop-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: "roboshop"
+      RABBITMQ_DEFAULT_PASS: "roboshop123"
+
   frontend:
     build: ./frontend
     image: solohunting/frontend:1.0.0
@@ -60,5 +67,5 @@ networks:
    driver: bridge
    name: roboshop
    external: false # its true, we can create manually
-   
+
 
